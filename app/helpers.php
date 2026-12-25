@@ -14,7 +14,7 @@ function url(string $page = 'home', array $params = []): string
 
 function asset(string $path): string
 {
-    return ltrim($path, '/');
+    return '/' . ltrim($path, '/');
 }
 
 function redirect(string $location): never

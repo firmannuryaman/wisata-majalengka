@@ -7,7 +7,7 @@
             <p class="lead">Temukan destinasi alam, cek informasi kunjungan, dan pesan tiket wisata dalam satu platform.</p>
             <div class="actions"><a class="button" href="<?= url('destinations') ?>">Jelajahi Destinasi</a><a class="button ghost" href="#tentang">Kenali Majalengka</a></div>
         </div>
-        <figure class="image-frame hero-image"><img src="<?= asset('assets/img/majalengka icon sunset.jpg') ?>" alt="Pemandangan Majalengka"></figure>
+        <figure class="image-frame hero-image"><img src="<?= asset('assets/img/majalengka-icon-sunset.jpg') ?>" alt="Pemandangan Majalengka"></figure>
     </div>
 </section>
 <section class="page-section" id="tentang">

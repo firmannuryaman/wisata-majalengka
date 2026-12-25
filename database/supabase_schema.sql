@@ -103,7 +103,7 @@ INSERT INTO destinations (name, category, location, description, best_time, suit
 SELECT 'Situ Cipanten', 'air', 'Kecamatan Sindang', 'Danau alami yang dikelilingi pepohonan, cocok untuk berjalan santai dan menikmati suasana tenang.', 'Pagi atau sore', 'Wisata keluarga dan relaksasi', 10000, 120, 'assets/img/cipanten2.jpg', 1
 WHERE NOT EXISTS (SELECT 1 FROM destinations WHERE name = 'Situ Cipanten');
 
-INSERT INTO destinations (name, category, location, data, description, best_time, suitable_for, price, capacity, image, is_active)
+INSERT INTO destinations (name, category, location, description, best_time, suitable_for, price, capacity, image, is_active)
 SELECT 'Curug Muara Jaya', 'air', 'Kecamatan Argapura', 'Air terjun bertingkat dengan lanskap hijau yang populer untuk menikmati suasana segar di kaki gunung.', 'Pagi hingga siang', 'Foto, piknik, dan wisata air', 12000, 100, 'assets/img/curugmuara.jpg', 1
 WHERE NOT EXISTS (SELECT 1 FROM destinations WHERE name = 'Curug Muara Jaya');
 

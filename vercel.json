@@ -4,6 +4,14 @@
     {
       "src": "index.php",
       "use": "vercel-php@0.7.2"
+    },
+    {
+      "src": "public/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "assets/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
@@ -17,7 +25,7 @@
     },
     {
       "src": "/(.*)",
-      "dest": "/index.php"
+      "dest": "index.php"
     }
   ]
 }
