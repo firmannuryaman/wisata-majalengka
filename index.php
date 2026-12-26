@@ -16,6 +16,7 @@ try {
         case 'upload_payment': upload_payment_proof(); break;
         case 'save_destination': save_destination(); break;
         case 'delete_destination': delete_destination(); break;
+        case 'delete_booking': delete_booking(); break;
         case 'update_booking': update_booking_by_admin(); break;
         case 'checkin_booking': checkin_booking(); break;
     }

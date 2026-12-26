@@ -62,6 +62,16 @@ function delete_destination(): void
     redirect(url('admin-destinations'));
 }
 
+function delete_booking(): void
+{
+    require_admin();
+    verify_csrf();
+    $id = (int) ($_POST['booking_id'] ?? 0);
+    db()->prepare('DELETE FROM bookings WHERE id = :id')->execute(['id' => $id]);
+    flash('success', 'Booking berhasil dihapus.');
+    redirect(url('admin-bookings'));
+}
+
 function checkin_booking(): void
 {
     require_admin();
