@@ -11,10 +11,11 @@ function create_booking(): void
     $visitDate = $_POST['visit_date'] ?? '';
     $quantity = (int) ($_POST['quantity'] ?? 0);
     $phone = trim($_POST['phone'] ?? '');
+    $paymentMethod = $_POST['payment_method'] ?? 'bank_transfer';
 
     $date = DateTime::createFromFormat('Y-m-d', $visitDate);
-    if ($guestName === '' || !filter_var($guestEmail, FILTER_VALIDATE_EMAIL) || $phone === '' || !$date || $date->format('Y-m-d') !== $visitDate || $visitDate < date('Y-m-d') || $quantity < 1 || $quantity > 20) {
-        flash('error', 'Nama, email, nomor telepon, tanggal kunjungan, dan jumlah tiket wajib diisi dengan benar.');
+    if ($guestName === '' || !filter_var($guestEmail, FILTER_VALIDATE_EMAIL) || $phone === '' || !$date || $date->format('Y-m-d') !== $visitDate || $visitDate < date('Y-m-d') || $quantity < 1 || $quantity > 20 || !in_array($paymentMethod, ['bank_transfer', 'cash'])) {
+        flash('error', 'Nama, email, nomor telepon, tanggal kunjungan, jumlah tiket, dan metode pembayaran wajib diisi dengan benar.');
         redirect(url('booking', ['id' => $destinationId]));
     }
 
@@ -49,8 +50,15 @@ function create_booking(): void
             'phone' => $phone,
         ]);
         $bookingId = (int) $pdo->lastInsertId();
-        $payment = $pdo->prepare('INSERT INTO payments (booking_id, method, amount, status) VALUES (:booking_id, \'bank_transfer\', :amount, \'unpaid\')');
-        $payment->execute(['booking_id' => $bookingId, 'amount' => $destination['price'] * $quantity]);
+        
+        $paymentStatus = ($paymentMethod === 'cash') ? 'unpaid' : 'unpaid';
+        $payment = $pdo->prepare('INSERT INTO payments (booking_id, method, amount, status) VALUES (:booking_id, :method, :amount, :status)');
+        $payment->execute([
+            'booking_id' => $bookingId, 
+            'method' => $paymentMethod, 
+            'amount' => $destination['price'] * $quantity,
+            'status' => $paymentStatus
+        ]);
         $pdo->commit();
 
         flash('success', 'Booking berhasil dibuat. Silakan unggah bukti pembayaran.');

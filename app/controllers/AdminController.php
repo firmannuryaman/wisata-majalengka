@@ -68,17 +68,13 @@ function checkin_booking(): void
     verify_csrf();
     $bookingCode = strtoupper(trim($_POST['booking_code'] ?? ''));
 
-    $stmt = db()->prepare('SELECT id, booking_code, status, payment_status, checkin_status FROM bookings WHERE booking_code = :booking_code LIMIT 1');
+    $stmt = db()->prepare('SELECT b.*, p.method AS payment_method FROM bookings b LEFT JOIN payments p ON p.booking_id = b.id WHERE b.booking_code = :booking_code LIMIT 1');
     $stmt->execute(['booking_code' => $bookingCode]);
     $booking = $stmt->fetch();
 
     if (!$booking) {
         flash('error', 'Kode booking tidak ditemukan.');
         redirect(url('admin-checkin'));
-    }
-    if ($booking['payment_status'] !== 'paid') {
-        flash('error', 'Check-in ditolak. Pembayaran booking ini belum berstatus lunas.');
-        redirect(url('admin-checkin', ['code' => $bookingCode]));
     }
     if ($booking['status'] === 'cancelled') {
         flash('error', 'Check-in ditolak. Booking ini sudah dibatalkan.');
@@ -89,9 +85,23 @@ function checkin_booking(): void
         redirect(url('admin-checkin', ['code' => $bookingCode]));
     }
 
+    // Jika metode pembayaran Tunai (Cash) dan belum lunas, admin menerima pembayaran tunai di tempat
+    if ($booking['payment_method'] === 'cash' && $booking['payment_status'] !== 'paid') {
+        db()->prepare("UPDATE payments SET status = 'paid', paid_at = NOW() WHERE booking_id = :id")->execute(['id' => $booking['id']]);
+        db()->prepare("UPDATE bookings SET payment_status = 'paid' WHERE id = :id")->execute(['id' => $booking['id']]);
+        $booking['payment_status'] = 'paid';
+    }
+
+    if ($booking['payment_status'] !== 'paid') {
+        flash('error', 'Check-in ditolak. Pembayaran transfer bank belum lunas / belum diverifikasi.');
+        redirect(url('admin-checkin', ['code' => $bookingCode]));
+    }
+
     $update = db()->prepare("UPDATE bookings SET checkin_status = 'checked_in', checked_in_at = NOW(), status = 'completed' WHERE id = :id");
     $update->execute(['id' => $booking['id']]);
-    flash('success', 'Check-in berhasil untuk booking ' . $bookingCode . '.');
+    
+    $methodLabel = ($booking['payment_method'] === 'cash') ? 'Tunai / Cash (Bayar di Tempat)' : 'Transfer Bank';
+    flash('success', 'Check-in berhasil! Tamu metode pembayaran: ' . $methodLabel . '. Silakan dipersilakan masuk.');
     redirect(url('admin-checkin', ['code' => $bookingCode]));
 }
 

@@ -89,7 +89,7 @@ try {
     }
 
     if ($page === 'admin-checkin' && !empty($_GET['code'])) {
-        $stmt = $pdo->prepare('SELECT b.*, d.name AS destination_name FROM bookings b JOIN destinations d ON d.id = b.destination_id WHERE b.booking_code = :code LIMIT 1');
+        $stmt = $pdo->prepare('SELECT b.*, d.name AS destination_name, p.method AS payment_method FROM bookings b JOIN destinations d ON d.id = b.destination_id LEFT JOIN payments p ON p.booking_id = b.id WHERE b.booking_code = :code LIMIT 1');
         $stmt->execute(['code' => strtoupper(trim($_GET['code']))]);
         $data['checkinBooking'] = $stmt->fetch();
     }
