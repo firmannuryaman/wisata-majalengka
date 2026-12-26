@@ -14,7 +14,7 @@ function create_booking(): void
     $paymentMethod = $_POST['payment_method'] ?? 'bank_transfer';
 
     $date = DateTime::createFromFormat('Y-m-d', $visitDate);
-    if ($guestName === '' || !filter_var($guestEmail, FILTER_VALIDATE_EMAIL) || $phone === '' || !$date || $date->format('Y-m-d') !== $visitDate || $visitDate < date('Y-m-d') || $quantity < 1 || $quantity > 20 || !in_array($paymentMethod, ['bank_transfer', 'cash'])) {
+    if ($guestName === '' || !filter_var($guestEmail, FILTER_VALIDATE_EMAIL) || $phone === '' || !$date || $date->format('Y-m-d') !== $visitDate || $visitDate < date('Y-m-d') || $quantity < 1 || $quantity > 20 || !in_array($paymentMethod, ['bank_transfer', 'qris', 'cash'])) {
         flash('error', 'Nama, email, nomor telepon, tanggal kunjungan, jumlah tiket, dan metode pembayaran wajib diisi dengan benar.');
         redirect(url('booking', ['id' => $destinationId]));
     }

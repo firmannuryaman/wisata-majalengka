@@ -3,9 +3,10 @@
 <label>Metode Pembayaran
     <select name="payment_method" required>
         <option value="bank_transfer">Transfer Bank</option>
+        <option value="qris">QRIS (Scan & Bayar)</option>
         <option value="cash">Tunai (Bayar di Tempat)</option>
     </select>
 </label>
 <div class="total-row"><span>Total</span><strong data-total><?= rupiah((int) $destination['price']) ?></strong></div>
 <button class="button" type="submit">Lanjutkan Booking</button>
-</form><small>Kuota harian: <?= (int) $destination['capacity'] ?> orang. Pembayaran dapat dilakukan melalui transfer bank (diverifikasi admin) atau tunai di tempat.</small></div></div></main>
+</form><small>Kuota harian: <?= (int) $destination['capacity'] ?> orang. Pembayaran dapat dilakukan melalui transfer bank (diverifikasi admin), QRIS (diverifikasi admin), atau tunai di tempat.</small></div></div></main>

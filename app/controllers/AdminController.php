@@ -100,7 +100,7 @@ function checkin_booking(): void
     $update = db()->prepare("UPDATE bookings SET checkin_status = 'checked_in', checked_in_at = NOW(), status = 'completed' WHERE id = :id");
     $update->execute(['id' => $booking['id']]);
     
-    $methodLabel = ($booking['payment_method'] === 'cash') ? 'Tunai / Cash (Bayar di Tempat)' : 'Transfer Bank';
+    $methodLabel = ($booking['payment_method'] === 'cash') ? 'Tunai / Cash (Bayar di Tempat)' : (($booking['payment_method'] === 'qris') ? 'QRIS' : 'Transfer Bank');
     flash('success', 'Check-in berhasil! Tamu metode pembayaran: ' . $methodLabel . '. Silakan dipersilakan masuk.');
     redirect(url('admin-checkin', ['code' => $bookingCode]));
 }

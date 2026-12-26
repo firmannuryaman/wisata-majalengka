@@ -4,7 +4,7 @@
     <h3><?= e($checkinBooking['guest_name']) ?></h3>
     <p><?= e($checkinBooking['destination_name']) ?><br><?= date('d M Y', strtotime($checkinBooking['visit_date'])) ?> · <?= (int) $checkinBooking['quantity'] ?> tiket</p>
     <p>
-        Metode Pembayaran: <strong><?= ($checkinBooking['payment_method'] ?? 'bank_transfer') === 'cash' ? 'Tunai / Cash (Bayar di Tempat)' : 'Transfer Bank' ?></strong><br>
+        Metode Pembayaran: <strong><?= ($checkinBooking['payment_method'] ?? 'bank_transfer') === 'cash' ? 'Tunai / Cash (Bayar di Tempat)' : (($checkinBooking['payment_method'] ?? 'bank_transfer') === 'qris' ? 'QRIS' : 'Transfer Bank') ?></strong><br>
         Status Pembayaran: <strong><?= e(ucwords(str_replace('_', ' ', $checkinBooking['payment_status']))) ?></strong><br>
         Status Check-in: <strong><?= e(ucwords(str_replace('_', ' ', $checkinBooking['checkin_status']))) ?></strong>
     </p>
