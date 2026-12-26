@@ -4,7 +4,7 @@
     <?php if ($booking['method'] === 'qris'): ?>
         <h3>Pembayaran QRIS</h3>
         <p>Silakan scan QRIS di bawah ini untuk membayar <strong><?= rupiah((int) $booking['total_price']) ?></strong>.</p>
-        <img src="<?= asset('assets/img/qris-wisata.jpg') ?>" alt="QRIS Wisata Majalengka" style="max-width: 300px; margin: 10px 0;">
+        <img src="<?= asset('assets/img/qris-wisata.jpeg') ?>" alt="QRIS Wisata Majalengka" style="max-width: 300px; margin: 10px 0;">
         <p>Setelah membayar, unggah bukti screenshot pembayaran kamu.</p>
     <?php else: ?>
         <h3>Upload bukti pembayaran</h3>
